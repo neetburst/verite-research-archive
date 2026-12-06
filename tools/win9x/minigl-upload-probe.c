@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <stdint.h>
 
+/* Preserve the binary upload-trace format used by the map-entry comparison. */
 static uint32_t pending[16 * 64];
 static unsigned pending_words;
 static unsigned frame, bound, alignment = 4, row_length;

@@ -58,10 +58,10 @@ int main(int argc, char **argv)
         check(uc, scale, ordinary);
         check(uc, scale, small);
     }
-    /* Reciprocal depths from the first traced scale-32 Training 1 triangle. */
-    const float training_q[] = {15045343.0f, 13129949.0f, 13129949.0f};
-    check(uc, 32, training_q);
+    /* Reciprocal depths from the first traced scale-32 triangle. */
+    const float traced_q[] = {15045343.0f, 13129949.0f, 13129949.0f};
+    check(uc, 32, traced_q);
     fclose(uc);
-    puts("123 reciprocal-depth conversion cases passed");
+    puts("123 F2I scale-range cases at PC 0xCC90 passed");
     return 0;
 }

@@ -26,12 +26,15 @@ The Rendition Vérité combines a programmable graphics processor with drawing e
 
 Section 10 of the system architecture report maps RVUX to the original V2200 technical specification. The errata identifies which findings come from a published definition, a driver sequence, an emulator comparison, or a physical capture. The observed full-scale F2I guest results leave the production-silicon operand range open. Native ARM64 execution parity and the physical details of the 1997 FIB edits also remain open.
 
+The [evidence index](evidence/README.md) maps individual claims to report pages and measurements. The [compatibility register](compatibility/README.md) records the F2I scale-range bug, the zero triangle alpha cases, and the workloads used to reproduce them.
+
 ## 3. Published Reference Documents
 
 - [Rendition V2200 Technical Specifications, Rev B](references/Rendition-V2200-Technical-Specifications-Rev-B.pdf), document 1159-001, ECN 0058, January 1998.
 - [Rendition RRedline Programming Guide](references/Rendition-RRedline-Programming-Guide.pdf).
 - [Micronas VPX 3225D / 3224D Data Sheet](references/Micronas-VPX-3225D-Data-Sheet.pdf), 6251-432-2PD.
 - [Rendition patent register](references/patents/README.md), 12 invention groups and 70 published PDFs with source links and SHA-256 digests.
+- [Board and released software catalog](references/board-catalog.md), public board identifications, driver documentation, and SDK references.
 
 The reference directory contains the publicly circulated documents. The engineering reports cite observations and archival locators in their source records. Historical engineering archives, original code drops, driver binaries, microcode binaries, firmware, guest disks, and installation media are outside the archive. [Source and distribution record](PROVENANCE.md)
 

@@ -59,6 +59,6 @@ int main(int argc, char **argv)
         check(uc, scale, small);
     }
     fclose(uc);
-    puts("122 reciprocal-depth conversion cases passed");
+    puts("122 F2I scale-range cases at PC 0xDF34 passed");
     return 0;
 }

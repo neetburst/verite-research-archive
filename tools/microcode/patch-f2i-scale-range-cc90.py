@@ -74,7 +74,7 @@ def patch(origin, output):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Patch the 3.0 beta 5 triangle reciprocal conversion.")
+    parser = argparse.ArgumentParser(description="Work around the F2I scale-range bug at PC 0xCC90 in 3.0 beta 5.")
     parser.add_argument("original", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()

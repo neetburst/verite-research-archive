@@ -76,7 +76,7 @@ def summarize(case, bad_reference):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description="Compare Falcon display and traced VRAM scanline hashes.")
+    parser = argparse.ArgumentParser(description="Compare captured display and traced VRAM scanline hashes.")
     parser.add_argument("reference", type=Path, help="known affected 640x480 reference frame")
     parser.add_argument("cases", nargs="+", type=Path, help="directories with scanout-rows.csv and frames/")
     args = parser.parse_args()

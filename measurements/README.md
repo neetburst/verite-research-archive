@@ -11,3 +11,5 @@ The CSVs are selected output from a physical Vérité V2200 revision 06, PCI ven
 Use the source record in the [Engineering Errata](../reports/Rendition-Verite-Specification-Errata.pdf) for measurement boundaries. `RASTER.CSV` names the corresponding output buffers in the original experiment. Optional binary comparison accepts separately supplied buffers. The archive comparison uses the CSV records.
 
 The separate `verite_perf_results.csv` table records emulator and host benchmark comparisons with their original workload, verification, and timing notes. Those results describe the compared configurations and workloads.
+
+See the [earlier-silicon capture plan](earlier-silicon.md) for paired V1000 and V2100 measurements against this V2200 baseline.

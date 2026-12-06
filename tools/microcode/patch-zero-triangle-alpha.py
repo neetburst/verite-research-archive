@@ -73,11 +73,11 @@ def build_shim():
     emit(instr(0x72, value, 6, base))
     load_constant(base, 0xFFE00800)
     emit(immediate(0x76, compare, 0x0FFB), instr(0x11, compare, value, compare))
-    branch(0x60, compare, "sky")
+    branch(0x60, compare, "untextured")
     emit(immediate(0x76, compare, 0x00EB), instr(0x11, compare, value, compare))
     branch(0x61, compare, "ordinary")
 
-    # Cockpit RGB565 modulate with a blue key and zero material alpha.
+    # Keyed RGB565 modulation with a blue key and zero diffuse alpha.
     equal_register(1, 0x00020834)
     equal_register(23, 0x001F001F)
     equal_register(26, 0xFFFFFFFF)
@@ -88,10 +88,10 @@ def build_shim():
     emit(instr(0x7A, 4, value, scratch))
     branch(0x62, 0, "common")
 
-    mark("sky")
+    mark("untextured")
     emit(instr(0x10, is_panel))
     equal_register(1, 0x00020804)
-    # Sky pass enables IterA but supplies zero on both gradients.
+    # Untextured pass enables IterA but supplies zero on both gradients.
     branch(0x61, 149, "ordinary")
     branch(0x61, 165, "ordinary")
 
@@ -155,7 +155,7 @@ def patch(origin, output):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Build the Falcon 4.0 3.0b5 microcode test patch.")
+    parser = argparse.ArgumentParser(description="Work around zero triangle alpha in two keyed draw states in 3.0 beta 5.")
     parser.add_argument("original", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()

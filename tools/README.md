@@ -23,7 +23,7 @@ Invoke `seedrom.exe` for the Windows executable. The two tables are the 256-entr
 | `analysis/analyze_vram_path.py`, `analyze_win95_gpu_stall.py`, `diagnose_vga_log.py` | One trace-enabled 86Box log. The log analyzer reports relevant VGA, FIFO, graphics or VRAM events. |
 | `analysis/analyze_scanout.py` | A 640×480 reference frame and one or more run directories containing `scanout-rows.csv` and `frames/`. Checks displayed row hashes against captured VRAM and reports base transitions. |
 | `analysis/analyze_stripe_draw.py` | One run directory with scanout rows, a `frames/` directory, and `stripe-draw.csv`. Correlates matching frames with visible bases and draw events. |
-| `analysis/analyze-hl-lighting-probe.py` | The 64-byte little-endian records from `HLGL.BIN`. Reports upload activity and candidate lightmap atlases. |
+| `analysis/analyze-minigl-uploads.py` | The 64-byte little-endian records from `HLGL.BIN`. Reports upload activity and candidate lightmap atlases. |
 | `analysis/summarize_f2i_trace.py` | Space-delimited PC, input bits, scale, result bits, and status. PC, bits and result fields are hexadecimal. Reports counts and zero results per scale. |
 | `analysis/inspect_uc.py` | Files or ZIPs supplied by the operator. Lists metadata and hashes for ELF32 big-endian UC images. |
 | `analysis/read-vquake-score.py` | Caller-supplied dynamic VHD containing the benchmark log. Reads the FAT directory, extracts `qconsole.log` beside the disk, and prints the recorded timedemo score. |
@@ -48,6 +48,12 @@ python tools/rvux/test_86box_vga_bridge.py path/to/86Box-rend
 
 The build wrapper enables `RDV2X_BUILD_TRACE_TOOL` and `RDV2X_BUILD_JIT_PROFILE`. The trace target accepts caller-supplied raw BE32 instructions. The conformance target accepts caller-supplied UC images. The `regressions/` sources link against the matching stand-alone RVUX library with assertions enabled and read the appropriate patched UC file as their argument. The evidence generator is invoked with the source checkout as its argument and updates the C registry in that checkout.
 
+Run the F2I scale-range and zero triangle alpha cases with generated, minimal instruction fixtures and a matching RVUX static library. The runner needs a GCC- or Clang-compatible compiler and generates its temporary inputs from source. It exercises the same patch shims without a driver file or guest disk.
+
+```sh
+python tools/rvux/run_microcode_regressions.py path/to/86Box-rend build/rvux/librdv2x.a
+```
+
 ## 4. V2200 DOS Capture
 
 Configure Open Watcom in the shell and run:
@@ -60,13 +66,21 @@ On a DOS system with the required DOS/4GW runtime, run `V2200 TIMING` on the int
 
 ## 5. Driver and Guest Controls
 
-The Python patch generators in `microcode/` take an original, separately obtained 3.0 beta 5 `V20003DF.UC` and a distinct output path. Each verifies the stock input checksum. Use the resulting files in controlled test guests and retain the original driver for rollback. The programs implement separate experimental controls for Falcon 4.0, Half-Life, and MechWarrior 3. The physical behavior of the original driver for those cases remains an open measurement.
+The Python patch generators in `microcode/` take an original, separately obtained 3.0 beta 5 `V20003DF.UC` and a distinct output path. Each verifies the stock input checksum. Use the resulting files in controlled test guests and retain the original driver for rollback. Test each patch against a clean input because the three alternatives use the same shim space. The [compatibility register](../compatibility/README.md) records the affected states, reproduction workloads, and limits of the hardware evidence.
+
+| Behavior | Patch generator |
+|---|---|
+| F2I scale-range bug at `0xDF34` | `patch-f2i-scale-range-df34.py` |
+| F2I scale-range bug at `0xCC90` | `patch-f2i-scale-range-cc90.py` |
+| Zero triangle alpha in keyed RGB565 and untextured draws | `patch-zero-triangle-alpha.py` |
 
 ```sh
-python tools/microcode/patch-half-life-b5.py external/v20003df.uc build/half-life/v20003df.uc
+python tools/microcode/patch-f2i-scale-range-df34.py external/v20003df.uc build/f2i-df34/v20003df.uc
+python tools/microcode/patch-f2i-scale-range-cc90.py external/v20003df.uc build/f2i-cc90/v20003df.uc
+python tools/microcode/patch-zero-triangle-alpha.py external/v20003df.uc build/zero-triangle-alpha/v20003df.uc
 python tools/microcode/inspect_driver_uc.py external/v20003df.uc --decode path/to/86Box-rend/src/video/rendition/v2x00/src/risc/decode.c --range 0xcc84 0xcc9c
 python tools/win9x/build_probes.py build/win9x
-python tools/win9x/build-hl-lighting-probe.py external/opengl32.dll build/gltrace
+python tools/win9x/build-minigl-upload-probe.py external/opengl32.dll build/gltrace
 ```
 
 The disassembler uses GNU objdump and the selected checkout's opcode definitions. The Win9x C utilities use an i686 MinGW toolchain with DirectDraw headers and import libraries. The clock helper is for the 86Box guest startup experiment. The MiniGL wrapper uses GNU i686 objdump, dlltool and gcc. For a toolchain lacking an executable prefix, pass `--prefix "" --tools path/to/bin`. Place the caller-supplied MiniGL under the wrapper's `2kmin.dll` import name in the guest. Select the generated `gltrace.dll` as the game renderer to produce `HLGL.BIN` in the guest working directory. Keep runs with direct and title/console map entry distinct.

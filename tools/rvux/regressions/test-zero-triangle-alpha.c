@@ -102,5 +102,6 @@ int main(int argc, char **argv)
     check(uc, 0x20834u, 0x0ebu, 0xcfecu, 0x00c6c6c6u, 0, 0, 64, 0);
     check(uc, 0x20004u, 0xffbu, 0xadd8u, 0xffa0b1d3u, 0, 0, 0, 0);
     fclose(uc);
+    puts("6 zero triangle alpha cases passed");
     return 0;
 }

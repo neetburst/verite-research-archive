@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import struct
 
-parser = argparse.ArgumentParser()
+parser = argparse.ArgumentParser(description="Summarize MiniGL texture and lightmap upload records.")
 parser.add_argument("trace", type=Path)
 args = parser.parse_args()
 rows = list(struct.iter_unpack("<16I", args.trace.read_bytes()))

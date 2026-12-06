@@ -1,0 +1,12 @@
+id,claim,chip,status,report,source,scope
+RDV-EVID-029,Branches or jumps in a branch delay slot are illegal with the documented exceptions,V2200,Documented,System Architecture,Technical Specifications Rev B section 2.5,Apply to the documented V2200 instruction rules
+RDV-EVID-064,VideoEnable selects native scanout even with VGA mode set,V2200,Documented,System Architecture,Technical Specifications Rev B table 5.14a,Display routing rule
+RDV-EVID-223,The generator matches all 4096 reachable Seed indices in the capture,V2200 rev 06,Physical observation,Engineering Errata,measurements/RUN0017/SEED.CSV,Reachable register outputs on the measured board
+F2I-01,The documented F2I scale range is 0 through 30,V2200,Documented,Engineering Errata pp. 6-7,Technical Specifications Rev B table 2.3a,Published operand range
+F2I-02,The stock normalization path uses register scales 32 through 37 in the traced draw,V2200,Guest observation,Engineering Errata p. 6,compatibility/README.md,The masked conversion returned zero for those traced operands
+F2I-03,Using full scale restored the affected textures in the paired stock-driver run,V2200,Guest observation,Engineering Errata p. 6,compatibility/README.md,The comparison establishes behavior of the tested RVUX policies
+F2I-04,Results and timing above scale 30 on identified production silicon,V2100 and V2200,Open,Engineering Errata p. 11,measurements/earlier-silicon.md,Repeat immediate and register cases with recorded chip revisions
+ALPHA-01,Zero diffuse alpha rejects the tested keyed RGB565 draw,V2200,Guest observation,Engineering Errata p. 7,compatibility/README.md,Opaque diffuse alpha restored coverage while texel alpha and keying remained active
+ALPHA-02,Zero starting alpha rejects the tested untextured keyed draw,V2200,Guest observation,Engineering Errata p. 7,compatibility/README.md,Opaque starting alpha restored the affected draw with alpha gradients retained
+ALPHA-03,Physical coverage for the two zero-alpha draw states,V2100 and V2200,Open,Engineering Errata pp. 7 and 11,measurements/earlier-silicon.md,Requires matched input state and raw framebuffer captures
+FIB-01,Physical edits between the archived FIB revisions,V2000 engineering samples,Open,FIB investigation pp. 6-10,Collection Review,Requires physical samples or an independently verifiable edit record

@@ -4,6 +4,8 @@
 
 The four Rendition-layout documents are independent research publications. The review guide records the limits of document review and gives page references to the three reports. The archival description in the FIB report is paraphrased in this copy. The guide register records the resulting report checksum. The original pagination is retained.
 
+The archive uses the observed operation or draw state to name compatibility issues. Game names identify reproduction workloads. The F2I and zero-alpha regression runner generates its microcode fixtures from the patch source and minimal instruction encodings. The production patch tools require the separately obtained stock driver file and verify its original checksum.
+
 Archive paths, source revision names, and QA identifiers in the reports are citation locators. The corresponding historical engineering archive members are outside this source distribution. Third-party software, patched images, binaries, ROM contents, screenshots, and virtual disks are external inputs or local outputs of individual experiments.
 
 ## 2. Published Reference Documents

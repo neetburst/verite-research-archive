@@ -74,7 +74,7 @@ def patch(original, output):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Patch V2200 Direct3D reciprocal depth conversion.")
+    parser = argparse.ArgumentParser(description="Work around the F2I scale-range bug at PC 0xDF34 in 3.0 beta 5.")
     parser.add_argument("original", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()

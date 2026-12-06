@@ -52,6 +52,6 @@ for name in exports:
 run("gcc", "-Os", "-Wall", "-march=i486", "-fno-builtin", "-fno-stack-protector",
     "-fno-asynchronous-unwind-tables", "-DWINVER=0x0400", "-fno-ident", "-shared", "-nostdlib",
     "-Wl,-e,_DllMain@12,--major-os-version,4,--minor-os-version,0,--major-subsystem-version,4,--minor-subsystem-version,0",
-    "-o", work / "GLTRACE.DLL", here / "hl-lighting-probe.c", work / "thunks.s",
+    "-o", work / "GLTRACE.DLL", here / "minigl-upload-probe.c", work / "thunks.s",
     work / "trace.def", work / "real.a", "-lkernel32")
 print(work / "GLTRACE.DLL")

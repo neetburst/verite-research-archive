@@ -8,7 +8,7 @@ from PIL import Image
 from analyze_scanout import hashes, read_trace
 
 
-p = argparse.ArgumentParser(description="Correlate a Falcon sky sample with captured draws.")
+p = argparse.ArgumentParser(description="Correlate a scanout stripe sample with captured draws.")
 p.add_argument("case", type=Path, help="directory with scanout-rows.csv, stripe-draw.csv and frames/")
 case = p.parse_args().case
 trace = read_trace(case / 'scanout-rows.csv')
