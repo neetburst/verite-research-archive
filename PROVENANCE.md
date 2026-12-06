@@ -18,6 +18,8 @@ The V2200 Rev B PDF is retained in its original form. The accompanying RRedline 
 
 Public technical and patent documents retain the publication's original creator and inventor credits and its historical front matter. Those documents remain under their respective terms.
 
+The README uses the historical Rendition, Inc. logo from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rendition_logo.svg).
+
 ## 3. Implementation and Tools
 
 The archive contains the independently written research utilities and portable entry points used by the investigations. The generator reconstructs the seed function from integer arithmetic with public patent and measured-response evidence. The supplied measurement CSV files contain captured numerical results. The C and Python implementations generate their tables on demand.

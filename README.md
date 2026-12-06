@@ -1,5 +1,7 @@
 # Vérité Research Archive
 
+<img src="assets/rendition-logo.svg" alt="Rendition, Inc. logo" width="144">
+
 **Integrated 3D / 2D / Video Accelerator**
 
 **Technical Reference and Validation Tools**
